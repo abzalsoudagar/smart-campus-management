@@ -3,7 +3,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from datetime import timedelta
 from app.core.config import settings
-from app.core.security import verify_password, get_password_hash, create_access_token
+from app.core.security import verify_password, hash_password, create_access_token
 from app.core.auth import get_current_active_user
 from app.database.database import get_db
 from app.database.models import User, UserRole, Student, Faculty
@@ -12,7 +12,7 @@ from app.schemas.schemas import (
     StudentCreate, StudentResponse, FacultyCreate, FacultyResponse
 )
 
-router = APIRouter(prefix="/auth", tags=["Authentication"])
+router = APIRouter(tags=["Authentication"])
 
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
@@ -26,7 +26,7 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
         )
     
     # Create user
-    hashed_password = get_password_hash(user_data.password)
+    hashed_password = hash_password(user_data.password)
     user = User(
         email=user_data.email,
         full_name=user_data.full_name,
@@ -114,7 +114,7 @@ def change_password(
     if not verify_password(current_password, current_user.hashed_password):
         raise HTTPException(status_code=400, detail="Current password is incorrect")
     
-    current_user.hashed_password = get_password_hash(new_password)
+    current_user.hashed_password = hash_password(new_password)
     db.commit()
     
     return {"message": "Password changed successfully"}

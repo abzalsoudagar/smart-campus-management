@@ -13,13 +13,13 @@ from app.database.database import engine, Base, SessionLocal
 from app.database.models import (
     User, UserRole, Department, Course, Subject,
     Student, Faculty, FacultySubject,
-    Marks, Attendance, AttendanceStatus,
-    Feedback, FeedbackCategory, SentimentType,
-    Event, EventRegistration, EventStatus,
-    Resource, ResourceBooking, ResourceType, BookingStatus,
+    Marks, Attendance,
+    Feedback, Event, EventRegistration,
+    Resource, ResourceBooking,
     GeneratedContent, CareerProfile, AIUsageLog
 )
-from app.core.security import get_password_hash
+from app.core.security import hash_password
+from app.schemas.schemas import AttendanceStatus, FeedbackCategory, SentimentType, EventStatus, ResourceType, BookingStatus
 from datetime import date, time, datetime, timedelta
 
 
@@ -98,7 +98,7 @@ def init_db():
         admin_user = User(
             email="admin@gmu.edu",
             full_name="System Administrator",
-            hashed_password=get_password_hash("admin123"),
+            hashed_password=hash_password("admin123"),
             role=UserRole.ADMIN,
             is_active=True
         )
@@ -108,10 +108,10 @@ def init_db():
         
         # Create Faculty Users
         faculty_users = [
-            User(email="dr.sharma@gmu.edu", full_name="Dr. Rajesh Sharma", hashed_password=get_password_hash("faculty123"), role=UserRole.FACULTY, is_active=True),
-            User(email="prof.patil@gmu.edu", full_name="Prof. Sunita Patil", hashed_password=get_password_hash("faculty123"), role=UserRole.FACULTY, is_active=True),
-            User(email="dr.kumar@gmu.edu", full_name="Dr. Amit Kumar", hashed_password=get_password_hash("faculty123"), role=UserRole.FACULTY, is_active=True),
-            User(email="prof.reddy@gmu.edu", full_name="Prof. Lakshmi Reddy", hashed_password=get_password_hash("faculty123"), role=UserRole.FACULTY, is_active=True),
+            User(email="dr.sharma@gmu.edu", full_name="Dr. Rajesh Sharma", hashed_password=hash_password("faculty123"), role=UserRole.FACULTY, is_active=True),
+            User(email="prof.patil@gmu.edu", full_name="Prof. Sunita Patil", hashed_password=hash_password("faculty123"), role=UserRole.FACULTY, is_active=True),
+            User(email="dr.kumar@gmu.edu", full_name="Dr. Amit Kumar", hashed_password=hash_password("faculty123"), role=UserRole.FACULTY, is_active=True),
+            User(email="prof.reddy@gmu.edu", full_name="Prof. Lakshmi Reddy", hashed_password=hash_password("faculty123"), role=UserRole.FACULTY, is_active=True),
         ]
         db.add_all(faculty_users)
         db.commit()
@@ -150,7 +150,7 @@ def init_db():
             student_users.append(User(
                 email=f"student{i:02d}@gmu.edu",
                 full_name=f"Student {i:02d}",
-                hashed_password=get_password_hash("student123"),
+                hashed_password=hash_password("student123"),
                 role=UserRole.STUDENT,
                 is_active=True
             ))

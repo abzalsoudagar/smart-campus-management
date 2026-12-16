@@ -5,11 +5,11 @@ from typing import List, Optional
 from datetime import date
 from app.core.auth import get_current_active_user, require_faculty_or_admin, require_admin
 from app.database.database import get_db
-from app.database.models import Feedback, Student, UserRole, FeedbackCategory, SentimentType
-from app.schemas.schemas import FeedbackCreate, FeedbackUpdate, FeedbackResponse, FeedbackCategory as SchemaFeedbackCategory
+from app.database.models import Feedback, Student, UserRole, User
+from app.schemas.schemas import FeedbackCreate, FeedbackUpdate, FeedbackResponse, FeedbackCategory, SentimentType
 from app.services.ai_service import get_ai_service
 
-router = APIRouter(prefix="/feedback", tags=["Feedback Analysis"])
+router = APIRouter(tags=["Feedback Analysis"])
 
 
 @router.post("/", response_model=FeedbackResponse, status_code=status.HTTP_201_CREATED)
@@ -52,7 +52,7 @@ def submit_feedback(
 def get_feedback(
     skip: int = 0,
     limit: int = 100,
-    category: Optional[SchemaFeedbackCategory] = None,
+    category: Optional[FeedbackCategory] = None,
     student_id: Optional[int] = None,
     start_date: Optional[date] = None,
     end_date: Optional[date] = None,
@@ -84,7 +84,7 @@ def get_feedback(
 
 @router.get("/stats")
 def get_feedback_stats(
-    category: Optional[SchemaFeedbackCategory] = None,
+    category: Optional[FeedbackCategory] = None,
     start_date: Optional[date] = None,
     end_date: Optional[date] = None,
     department_id: Optional[int] = None,
@@ -136,7 +136,7 @@ def get_feedback_stats(
     
     # Category-wise stats
     category_stats = []
-    for cat in SchemaFeedbackCategory:
+    for cat in FeedbackCategory:
         cat_feedback = [f for f in feedback_list if f.category == cat.value]
         if cat_feedback:
             cat_avg = sum(f.rating for f in cat_feedback) / len(cat_feedback)
@@ -166,7 +166,7 @@ def get_feedback_stats(
 
 @router.post("/analyze")
 def analyze_feedback(
-    category: Optional[SchemaFeedbackCategory] = None,
+    category: Optional[FeedbackCategory] = None,
     start_date: Optional[date] = None,
     end_date: Optional[date] = None,
     current_user: User = Depends(require_faculty_or_admin),

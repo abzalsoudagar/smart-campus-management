@@ -27,7 +27,10 @@ class Settings(BaseSettings):
     # File Upload
     UPLOAD_DIR: str = "uploads"
     MAX_FILE_SIZE: int = 10 * 1024 * 1024  # 10MB
-    
+
+    # Security
+    BCRYPT_ROUNDS: int = 12
+
     class Config:
         env_file = ".env"
         case_sensitive = True

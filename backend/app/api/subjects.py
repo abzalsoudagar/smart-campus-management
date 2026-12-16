@@ -3,10 +3,10 @@ from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.core.auth import get_current_active_user, require_faculty_or_admin, require_admin
 from app.database.database import get_db
-from app.database.models import Subject, Course, FacultySubject, Faculty, UserRole
+from app.database.models import Subject, Course, FacultySubject, Faculty, UserRole, User
 from app.schemas.schemas import SubjectCreate, SubjectUpdate, SubjectResponse, FacultySubjectCreate, FacultySubjectResponse
 
-router = APIRouter(prefix="/subjects", tags=["Subjects"])
+router = APIRouter(tags=["Subjects"])
 
 
 @router.post("/", response_model=SubjectResponse, status_code=status.HTTP_201_CREATED)

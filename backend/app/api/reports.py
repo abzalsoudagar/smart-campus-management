@@ -12,12 +12,12 @@ from app.database.models import (
     Student, Faculty, Department, Course, Subject,
     Marks, Attendance, Feedback, Event, EventRegistration,
     Resource, ResourceBooking, GeneratedContent, CareerProfile,
-    User, UserRole, AttendanceStatus, ExamType
+    User, UserRole
 )
-from app.schemas.schemas import ReportRequest
+from app.schemas.schemas import ReportRequest, AttendanceStatus, ExamType
 from app.services.pdf_service import pdf_service
 
-router = APIRouter(prefix="/reports", tags=["Reports & Analytics"])
+router = APIRouter(tags=["Reports & Analytics"])
 
 
 @router.get("/dashboard-stats")

@@ -5,11 +5,11 @@ from typing import List, Optional
 from datetime import date, datetime
 from app.core.auth import get_current_active_user, require_faculty_or_admin, require_admin
 from app.database.database import get_db
-from app.database.models import Event, EventRegistration, Student, User, UserRole, EventStatus
-from app.schemas.schemas import EventCreate, EventUpdate, EventResponse, EventRegistrationCreate, EventRegistrationResponse
+from app.database.models import Event, EventRegistration, Student, User, UserRole
+from app.schemas.schemas import EventCreate, EventUpdate, EventResponse, EventRegistrationCreate, EventRegistrationResponse, EventStatus
 from app.services.ai_service import get_ai_service
 
-router = APIRouter(prefix="/events", tags=["Event Management"])
+router = APIRouter(tags=["Event Management"])
 
 
 @router.post("/", response_model=EventResponse, status_code=status.HTTP_201_CREATED)

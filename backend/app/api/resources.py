@@ -5,10 +5,10 @@ from typing import List, Optional
 from datetime import date, time
 from app.core.auth import get_current_active_user, require_faculty_or_admin, require_admin
 from app.database.database import get_db
-from app.database.models import Resource, ResourceBooking, User, UserRole, ResourceType, BookingStatus
-from app.schemas.schemas import ResourceCreate, ResourceUpdate, ResourceResponse, ResourceBookingCreate, ResourceBookingUpdate, ResourceBookingResponse
+from app.database.models import Resource, ResourceBooking, User, UserRole
+from app.schemas.schemas import ResourceCreate, ResourceUpdate, ResourceResponse, ResourceBookingCreate, ResourceBookingUpdate, ResourceBookingResponse, ResourceType, BookingStatus
 
-router = APIRouter(prefix="/resources", tags=["Resource Management"])
+router = APIRouter(tags=["Resource Management"])
 
 
 @router.post("/", response_model=ResourceResponse, status_code=status.HTTP_201_CREATED)

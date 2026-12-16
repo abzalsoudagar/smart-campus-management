@@ -7,7 +7,7 @@ from app.database.models import CareerProfile, Student, User, UserRole
 from app.schemas.schemas import CareerProfileCreate, CareerProfileUpdate, CareerProfileResponse, CareerGuidanceRequest, CareerGuidanceResponse
 from app.services.ai_service import get_ai_service
 
-router = APIRouter(prefix="/career", tags=["Career Guidance"])
+router = APIRouter(tags=["Career Guidance"])
 
 
 @router.post("/profile", response_model=CareerProfileResponse, status_code=status.HTTP_201_CREATED)

@@ -5,10 +5,10 @@ from typing import List, Optional
 from datetime import date
 from app.core.auth import get_current_active_user, require_faculty_or_admin, require_admin
 from app.database.database import get_db
-from app.database.models import Marks, Student, Subject, Faculty, UserRole
+from app.database.models import Marks, Student, Subject, Faculty, UserRole, User
 from app.schemas.schemas import MarksCreate, MarksUpdate, MarksResponse, ExamType
 
-router = APIRouter(prefix="/marks", tags=["Marks & Performance"])
+router = APIRouter(tags=["Marks & Performance"])
 
 
 @router.post("/", response_model=MarksResponse, status_code=status.HTTP_201_CREATED)

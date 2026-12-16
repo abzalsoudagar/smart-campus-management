@@ -7,7 +7,7 @@ from app.database.database import get_db
 from app.database.models import AIUsageLog, User, UserRole
 from app.schemas.schemas import AIUsageLogResponse
 
-router = APIRouter(prefix="/responsible-ai", tags=["Responsible AI Usage"])
+router = APIRouter(tags=["Responsible AI Usage"])
 
 
 @router.get("/guidelines")

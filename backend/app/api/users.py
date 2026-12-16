@@ -12,7 +12,7 @@ from app.schemas.schemas import (
     CourseCreate, CourseUpdate, CourseResponse
 )
 
-router = APIRouter(prefix="/users", tags=["User Management"])
+router = APIRouter(tags=["User Management"])
 
 
 # User routes (Admin only)
@@ -31,56 +31,6 @@ def get_users(
     return users
 
 
-@router.get("/{user_id}", response_model=UserResponse)
-def get_user(
-    user_id: int,
-    current_user: User = Depends(require_admin),
-    db: Session = Depends(get_db)
-):
-    user = db.query(User).filter(User.id == user_id).first()
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    return user
-
-
-@router.put("/{user_id}", response_model=UserResponse)
-def update_user(
-    user_id: int,
-    user_update: UserUpdate,
-    current_user: User = Depends(require_admin),
-    db: Session = Depends(get_db)
-):
-    user = db.query(User).filter(User.id == user_id).first()
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    
-    update_data = user_update.model_dump(exclude_unset=True)
-    for field, value in update_data.items():
-        setattr(user, field, value)
-    
-    db.commit()
-    db.refresh(user)
-    return user
-
-
-@router.delete("/{user_id}")
-def delete_user(
-    user_id: int,
-    current_user: User = Depends(require_admin),
-    db: Session = Depends(get_db)
-):
-    user = db.query(User).filter(User.id == user_id).first()
-    if not user:
-        raise HTTPException(status_code=404, detail="User not found")
-    
-    if user.id == current_user.id:
-        raise HTTPException(status_code=400, detail="Cannot delete yourself")
-    
-    db.delete(user)
-    db.commit()
-    return {"message": "User deleted successfully"}
-
-
 # Student routes
 @router.post("/students", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)
 def create_student(
@@ -88,17 +38,14 @@ def create_student(
     current_user: User = Depends(require_admin),
     db: Session = Depends(get_db)
 ):
-    # Check if user exists and is a student
     user = db.query(User).filter(User.id == student_data.user_id, User.role == UserRole.STUDENT).first()
     if not user:
         raise HTTPException(status_code=400, detail="Invalid user ID or user is not a student")
     
-    # Check if student profile already exists
     existing = db.query(Student).filter(Student.user_id == student_data.user_id).first()
     if existing:
         raise HTTPException(status_code=400, detail="Student profile already exists")
     
-    # Check student_id uniqueness
     existing_id = db.query(Student).filter(Student.student_id == student_data.student_id).first()
     if existing_id:
         raise HTTPException(status_code=400, detail="Student ID already exists")
@@ -129,7 +76,6 @@ def get_students(
     if semester:
         query = query.filter(Student.semester == semester)
     
-    # If faculty, filter by their department
     if current_user.role == UserRole.FACULTY:
         faculty = db.query(Faculty).filter(Faculty.user_id == current_user.id).first()
         if faculty:
@@ -149,7 +95,6 @@ def get_student(
     if not student:
         raise HTTPException(status_code=404, detail="Student not found")
     
-    # Faculty can only view students in their department
     if current_user.role == UserRole.FACULTY:
         faculty = db.query(Faculty).filter(Faculty.user_id == current_user.id).first()
         if faculty and student.department_id != faculty.department_id:
@@ -188,7 +133,6 @@ def delete_student(
     if not student:
         raise HTTPException(status_code=404, detail="Student not found")
     
-    # Also delete associated user
     user = db.query(User).filter(User.id == student.user_id).first()
     if user:
         db.delete(user)
@@ -448,3 +392,54 @@ def delete_course(
     db.delete(course)
     db.commit()
     return {"message": "Course deleted successfully"}
+
+
+# Generic user routes (must come AFTER specific routes to avoid path conflicts)
+@router.get("/{user_id}", response_model=UserResponse)
+def get_user(
+    user_id: int,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db)
+):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return user
+
+
+@router.put("/{user_id}", response_model=UserResponse)
+def update_user(
+    user_id: int,
+    user_update: UserUpdate,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db)
+):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    update_data = user_update.model_dump(exclude_unset=True)
+    for field, value in update_data.items():
+        setattr(user, field, value)
+    
+    db.commit()
+    db.refresh(user)
+    return user
+
+
+@router.delete("/{user_id}")
+def delete_user(
+    user_id: int,
+    current_user: User = Depends(require_admin),
+    db: Session = Depends(get_db)
+):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    if user.id == current_user.id:
+        raise HTTPException(status_code=400, detail="Cannot delete yourself")
+    
+    db.delete(user)
+    db.commit()
+    return {"message": "User deleted successfully"}

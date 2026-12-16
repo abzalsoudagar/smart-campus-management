@@ -7,7 +7,7 @@ from app.database.models import GeneratedContent, User, UserRole
 from app.schemas.schemas import AIContentRequest, AIContentResponse, GeneratedContentResponse
 from app.services.ai_service import get_ai_service
 
-router = APIRouter(prefix="/ai-content", tags=["AI Content Generation"])
+router = APIRouter(tags=["AI Content Generation"])
 
 
 @router.post("/generate", response_model=AIContentResponse)

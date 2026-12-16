@@ -7,7 +7,7 @@ from app.database.models import GeneratedContent, Subject, Student, User, UserRo
 from app.schemas.schemas import AcademicAssistanceRequest, AcademicAssistanceResponse, GeneratedContentResponse, GeneratedContentCreate
 from app.services.ai_service import get_ai_service
 
-router = APIRouter(prefix="/academic-assistance", tags=["Academic Assistance"])
+router = APIRouter(tags=["Academic Assistance"])
 
 
 @router.post("/generate", response_model=AcademicAssistanceResponse)
