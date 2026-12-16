@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import { Users, BookOpen, Activity, Calendar, Settings } from 'lucide-react'
-import { mockService } from '@/services'
+import { apiService } from '@/services'
 import { cn } from '@/utils'
 
 const COLORS = ['#D8C3A5', '#BBA88F', '#A99BCB', '#35B779', '#E5A84B'];
@@ -33,7 +33,12 @@ export function AdminDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    mockService.getDashboardStats('admin').then((d: any) => { setStats(d); setLoading(false); });
+    apiService.reports.getDashboardStats().then((d: any) => {
+      if (d.data) {
+        setStats(d.data);
+      }
+      setLoading(false);
+    }).catch(() => setLoading(false));
   }, []);
 
   if (loading) {

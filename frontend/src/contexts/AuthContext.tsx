@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
-import { mockAuth } from '../services/mockService';
+import { authApi } from '../services/realApiService';
 import type { User, UserRole } from '../types';
 
 interface AuthContextType {
@@ -42,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string) => {
     setIsLoading(true);
     try {
-      const data = await mockAuth.login(email, password);
+      const data = await authApi.login(email, password);
       localStorage.setItem('access_token', data.access_token);
       localStorage.setItem('user', JSON.stringify(data.user));
       setToken(data.access_token);
@@ -55,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = async (data: { email: string; full_name: string; password: string; role: UserRole }) => {
     setIsLoading(true);
     try {
-      const userData = await mockAuth.register(data);
+      const userData = await authApi.register(data);
       await login(data.email, data.password);
       setUser((prev) => (prev ? { ...prev, ...userData } : userData));
     } finally {
@@ -81,7 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshUser = async () => {
     if (token) {
       try {
-        const userData = await mockAuth.getMe();
+        const userData = await authApi.getMe();
         localStorage.setItem('user', JSON.stringify(userData));
         setUser(userData);
       } catch {

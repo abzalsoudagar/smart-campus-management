@@ -11,7 +11,7 @@ import { Table, Thead, Tbody, Tr, Th, Td } from '@/components/ui/Table'
 import { BarChart, Bar, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid, Legend } from 'recharts'
 import { Activity, Clock, Calendar, Users, BookOpen, AlertTriangle, ArrowRight } from 'lucide-react'
 import { computeAttendancePercentage } from '@/utils'
-import { mockService } from '@/services'
+import { apiService } from '@/services'
 import { cn } from '@/utils'
 
 const COLORS = ['#D8C3A5', '#BBA88F', '#A99BCB', '#35B779', '#E5A84B'];
@@ -43,7 +43,12 @@ export function FacultyDashboard() {
   ];
 
   useEffect(() => {
-    mockService.getDashboardStats('faculty').then((d: any) => { setStats(d); setLoading(false); });
+    apiService.reports.getDashboardStats().then((d: any) => {
+      if (d.data) {
+        setStats(d.data);
+      }
+      setLoading(false);
+    }).catch(() => setLoading(false));
   }, []);
 
   const totalStudents = stats?.total_students ?? 42;

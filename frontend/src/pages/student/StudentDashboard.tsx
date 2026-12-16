@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { Activity, Clock, Calendar, BookOpen, Bell, ArrowRight, Rocket, MapPin, Users } from 'lucide-react'
 import { formatDate, computeAttendancePercentage } from '@/utils'
-import { mockService } from '@/services'
+import { apiService } from '@/services'
 import { cn } from '@/utils'
 import { StatisticCard, ChartCard, EmptyState, LoadingSkeleton, StatusBadge, SearchBar } from '@/components/shared'
 import { LineChart, Line, ResponsiveContainer, CartesianGrid, BarChart, Bar, PieChart, Pie, Cell, Tooltip, Legend, XAxis, YAxis } from 'recharts'
@@ -62,10 +62,12 @@ export function StudentDashboard() {
   ];
 
   useEffect(() => {
-    mockService.getDashboardStats('student').then((d: any) => {
-      setStats(d);
+    apiService.reports.getDashboardStats().then((d: any) => {
+      if (d.data) {
+        setStats(d.data);
+      }
       setLoading(false);
-    });
+    }).catch(() => setLoading(false));
   }, []);
 
   const overallPct = stats?.attendance_percentage ?? computeAttendancePercentage(76, 100);
