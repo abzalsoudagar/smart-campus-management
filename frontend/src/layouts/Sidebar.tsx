@@ -1,192 +1,201 @@
-import { useState } from 'react';
-import { Link, useLocation, NavLink } from 'react-router-dom';
-import {
-  LayoutDashboard,
-  BookOpen,
-  BarChart2,
-  Calendar,
-  MessageSquare,
-  CalendarDays,
-  Briefcase,
-  Building2,
-  FileText,
-  Shield,
-  Settings,
-  LogOut,
-  ChevronLeft,
-  ChevronRight,
-  GraduationCap,
-  Users,
-  Award,
-} from 'lucide-react';
-import { cn } from '../../utils/helpers';
-import { useAuth } from '../../contexts/AuthContext';
-import { NavItem } from '../../types';
+import * as React from 'react';
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '@/contexts/AuthContext'
+import { Link } from 'react-router-dom'
+import { cn } from '@/utils'
+import { LayoutDashboard, BookOpen, Clock, Users, FileText, GraduationCap, ShieldAlert, Settings, LogOut, Mail, Calendar, Bot, MapPin, Briefcase, ClipboardList, PieChart, FolderKanban, Activity, Database } from 'lucide-react'
 
-const navigationItems: NavItem[] = [
-  { label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard', roles: ['student', 'faculty', 'admin'] },
-  { label: 'Academic Assistance', icon: BookOpen, path: '/academic-assistance', roles: ['student', 'faculty'] },
-  { label: 'Student Performance', icon: BarChart2, path: '/student-performance', roles: ['student', 'faculty', 'admin'] },
-  { label: 'Attendance Analysis', icon: Calendar, path: '/attendance', roles: ['student', 'faculty', 'admin'] },
-  { label: 'Feedback Analysis', icon: MessageSquare, path: '/feedback', roles: ['student', 'faculty', 'admin'] },
-  { label: 'Event Management', icon: CalendarDays, path: '/events', roles: ['student', 'faculty', 'admin'] },
-  { label: 'Career Guidance', icon: Briefcase, path: '/career', roles: ['student'] },
-  { label: 'Resource Management', icon: Building2, path: '/resources', roles: ['faculty', 'admin'] },
-  { label: 'AI Content Generation', icon: FileText, path: '/ai-content', roles: ['faculty', 'admin'] },
-  { label: 'Responsible AI', icon: Shield, path: '/responsible-ai', roles: ['student', 'faculty', 'admin'] },
-  { label: 'Settings', icon: Settings, path: '/settings', roles: ['student', 'faculty', 'admin'] },
+interface NavItem {
+  label: string;
+  icon: React.ElementType;
+  path: string;
+  badge?: string;
+}
+
+interface SidebarProps {
+  role: 'student' | 'faculty' | 'admin';
+  isCollapsed: boolean;
+  setIsCollapsed: (v: boolean) => void;
+  userName?: string;
+  userRole?: string;
+}
+
+const STUDENT_NAV: NavItem[] = [
+  { label: 'Dashboard', icon: LayoutDashboard, path: '/student/dashboard' },
+  { label: 'My Academics', icon: BookOpen, path: '/student/academics' },
+  { label: 'Attendance', icon: Activity, path: '/student/attendance', badge: 'Low' },
+  { label: 'Performance', icon: Activity, path: '/student/performance' },
+  { label: 'AI Study Assistant', icon: Bot, path: '/student/ai-study' },
+  { label: 'AI Campus Assistant', icon: Mail, path: '/student/ai-assistant' },
+  { label: 'Timetable', icon: Calendar, path: '/student/timetable' },
+  { label: 'Campus Events', icon: Calendar, path: '/student/events' },
+  { label: 'Career Guidance', icon: Briefcase, path: '/student/career' },
+  { label: 'Feedback', icon: ClipboardList, path: '/student/feedback' },
+  { label: 'Grievances', icon: ShieldAlert, path: '/student/grievances' },
+  { label: 'Campus Map', icon: MapPin, path: '/student/campus-map' },
+  { label: 'Lost & Found', icon: FolderKanban, path: '/student/lost-found' },
 ];
 
-const adminOnlyItems: NavItem[] = [
-  { label: 'User Management', icon: Users, path: '/admin/users', roles: ['admin'] },
-  { label: 'Departments & Courses', icon: Building2, path: '/admin/departments', roles: ['admin'] },
-  { label: 'Reports', icon: BarChart2, path: '/admin/reports', roles: ['admin'] },
+const FACULTY_NAV: NavItem[] = [
+  { label: 'Dashboard', icon: LayoutDashboard, path: '/faculty/dashboard' },
+  { label: 'My Students', icon: Users, path: '/faculty/students' },
+  { label: 'Attendance', icon: Activity, path: '/faculty/attendance' },
+  { label: 'Marks', icon: BookOpen, path: '/faculty/marks' },
+  { label: 'Assignments', icon: FileText, path: '/faculty/assignments' },
+  { label: 'Study Material', icon: FolderKanban, path: '/faculty/study-material' },
+  { label: 'Timetable', icon: Calendar, path: '/faculty/timetable' },
+  { label: 'Events', icon: Calendar, path: '/faculty/events' },
+  { label: 'Feedback', icon: ClipboardList, path: '/faculty/feedback' },
+  { label: 'Announcements', icon: Mail, path: '/faculty/announcements' },
+  { label: 'AI Faculty Assistant', icon: Bot, path: '/faculty/ai-assistant' },
 ];
 
-export function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const location = useLocation();
-  const { user, logout, hasRole } = useAuth();
+const ADMIN_NAV: NavItem[] = [
+  { label: 'Dashboard', icon: LayoutDashboard, path: '/admin/dashboard' },
+  { label: 'Students', icon: Users, path: '/admin/students' },
+  { label: 'Faculty', icon: Users, path: '/admin/faculty' },
+  { label: 'Departments', icon: SettingsIcon, path: '/admin/departments' },
+  { label: 'Courses', icon: BookOpen, path: '/admin/courses' },
+  { label: 'Attendance', icon: Activity, path: '/admin/attendance' },
+  { label: 'Performance', icon: PieChart, path: '/admin/performance' },
+  { label: 'Events', icon: Calendar, path: '/admin/events' },
+  { label: 'Resources', icon: Database, path: '/admin/resources' },
+  { label: 'Placements', icon: Briefcase, path: '/admin/placements' },
+  { label: 'Grievances', icon: ShieldAlert, path: '/admin/grievances' },
+  { label: 'Analytics', icon: Activity, path: '/admin/analytics' },
+  { label: 'AI Management', icon: Database, path: '/admin/ai-management' },
+  { label: 'Reports', icon: ClipboardList, path: '/admin/reports' },
+];
 
-  const filteredItems = navigationItems.filter((item) =>
-    user ? item.roles.includes(user.role) : false
+function SettingsIcon(props: any) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M2 13v6h20v-6H2z" />
+      <path d="M2 13V7l8 5 8-5v6h-2a2 2 0 0 1-2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2a2 2 0 0 1-2 2z" />
+    </svg>
   );
+}
 
-  const filteredAdminItems = adminOnlyItems.filter((item) =>
-    user ? item.roles.includes(user.role) : false
-  );
+export function Sidebar({ role, isCollapsed, setIsCollapsed, userName, userRole }: SidebarProps) {
+  const navigate = useNavigate();
+  const { switchRole } = useAuth();
 
-  const handleLogout = () => {
-    logout();
-    setMobileOpen(false);
+  const nav = role === 'student' ? STUDENT_NAV : role === 'faculty' ? FACULTY_NAV : ADMIN_NAV;
+
+  const isActive = (path: string) => {
+    const loc = window.location.pathname;
+    return path === '/' ? loc === path : loc.startsWith(path) && path !== '/';
   };
 
   return (
-    <>
-      {/* Mobile overlay */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={() => setMobileOpen(false)}
-          aria-hidden="true"
-        />
+    <aside
+      className={cn(
+        'fixed inset-y-0 left-0 z-40 flex flex-col transition-all duration-300',
+        isCollapsed ? 'w-16' : 'w-64',
+        'bg-ink-sidebar border-r border-ink-border',
       )}
-
-      {/* Sidebar */}
-      <aside
-        className={cn(
-          'fixed lg:static inset-y-0 left-0 z-50 bg-white border-r border-slate-200 transition-all duration-300 flex flex-col',
-          collapsed ? 'w-20' : 'w-64',
-          mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+    >
+      <div className="flex items-center justify-between h-14 px-3 bg-ink-sidebar border-b border-ink-border">
+        {!isCollapsed && (
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-lg bg-brand-300/10 border border-brand-300/20 flex items-center justify-center text-brand-300 font-bold text-xs tracking-wider">
+              GM
+            </div>
+            <span className="font-bold text-ink-text text-sm tracking-tight">GM Smart Campus</span>
+          </div>
         )}
-        aria-label="Main navigation"
-      >
-        {/* Logo */}
-        <div className={cn('flex items-center justify-between h-16 px-4 border-b border-slate-200', collapsed && 'justify-center')}>
-          {!collapsed && (
-            <Link to="/dashboard" className="flex items-center gap-2" aria-label="Go to Dashboard">
-              <GraduationCap className="w-8 h-8 text-primary-600" />
-              <span className="font-bold text-xl text-slate-900">GMU Campus</span>
+        <button
+          onClick={() => setIsCollapsed(!isCollapsed)}
+          className="p-1.5 text-ink-textMuted hover:text-brand-300 transition-colors rounded-lg hover:bg-ink-surface"
+          aria-label="Toggle sidebar"
+        >
+          {isCollapsed ? (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M12 5l7 7-7 7"/></svg>
+          ) : (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4"/></svg>
+          )}
+        </button>
+      </div>
+
+      <nav className="flex-1 overflow-y-auto px-2 py-3 space-y-1">
+        {nav.map((item) => {
+          const active = isActive(item.path);
+          return (
+            <Link
+              key={item.path}
+              to={item.path}
+              onClick={() => navigate(item.path)}
+              className={cn(
+                'group flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition-colors',
+                active
+                  ? 'bg-brand-500/10 text-brand-300 border-r-2 border-brand-500'
+                  : 'text-ink-textMuted hover:bg-ink-surface hover:text-ink-text',
+              )}
+            >
+              <item.icon className={cn('w-5 h-5 shrink-0 transition-colors', active ? 'text-brand-300' : 'text-ink-textDim')} />
+              {!isCollapsed && <span className="font-medium">{item.label}</span>}
+              {item.badge && !isCollapsed && (
+                <span className="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-500/10 text-brand-300 border border-brand-500/20">
+                  {item.badge}
+                </span>
+              )}
             </Link>
-          )}
-          {collapsed && (
-            <Link to="/dashboard" className="p-2" aria-label="Go to Dashboard">
-              <GraduationCap className="w-8 h-8 text-primary-600" />
-            </Link>
-          )}
-          <button
-            onClick={() => setCollapsed(!collapsed)}
-            className={cn(
-              'p-2 rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors',
-              collapsed && 'hidden lg:block'
-            )}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-expanded={!collapsed}
-          >
-            {collapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
-          </button>
-        </div>
+          );
+        })}
+      </nav>
 
-        {/* Navigation */}
-        <nav className="flex-1 overflow-y-auto p-4 space-y-1" aria-label="Main navigation">
-          {filteredItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
-            
-            return (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                className={cn(
-                  'sidebar-link group',
-                  isActive && 'sidebar-link-active'
-                )}
-                onClick={() => setMobileOpen(false)}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                <Icon className={cn('sidebar-link-icon flex-shrink-0', isActive && 'text-primary-600')} aria-hidden="true" />
-                {!collapsed && <span>{item.label}</span>}
-              </NavLink>
-            );
-          })}
-
-          {filteredAdminItems.length > 0 && (
-            <>
-              <div className={cn('pt-4 mt-4 border-t border-slate-200', collapsed && 'hidden')}>
-                <p className="px-4 text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                  Administration
-                </p>
-              </div>
-              {filteredAdminItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
-                
-                return (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    className={cn(
-                      'sidebar-link group',
-                      isActive && 'sidebar-link-active'
-                    )}
-                    onClick={() => setMobileOpen(false)}
-                    aria-current={isActive ? 'page' : undefined}
-                  >
-                    <Icon className={cn('sidebar-link-icon flex-shrink-0', isActive && 'text-primary-600')} aria-hidden="true" />
-                    {!collapsed && <span>{item.label}</span>}
-                  </NavLink>
-                );
-              })}
-            </>
-          )}
-        </nav>
-
-        {/* User section */}
-        <div className={cn('p-4 border-t border-slate-200', collapsed && 'hidden')}>
-          {user && (
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-medium">
-                {user.full_name.charAt(0).toUpperCase()}
+      <div className="p-3 border-t border-ink-border">
+        {!isCollapsed && (
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 px-2">
+              <div className="w-8 h-8 rounded-full bg-ink-card border border-ink-border overflow-hidden">
+                {userName ? userName.split(' ').map((n) => n[0]).join('') : 'U'}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-slate-900 truncate">{user.full_name}</p>
-                <p className="text-xs text-slate-500 capitalize">{user.role}</p>
+                <p className="text-sm font-medium text-ink-text truncate">{userName || 'User'}</p>
+                <p className="text-xs text-ink-textMuted truncate">{userRole || role}</p>
               </div>
             </div>
-          )}
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => switchRole(role)}
+                className="text-xs text-ink-textMuted hover:text-brand-300 py-1.5 border border-ink-border rounded-lg hover:bg-ink-surface transition-colors"
+                title="Dev: re-select role"
+              >
+                Role
+              </button>
+              <button
+                onClick={() => switchRole(role as any)}
+                className="text-xs text-ink-textMuted hover:text-brand-300 py-1.5 border border-ink-border rounded-lg hover:bg-ink-surface transition-colors"
+              >
+                Settings
+              </button>
+            </div>
+          </div>
+        )}
+        <div className="mt-3 pt-2 border-t border-ink-border/50">
           <button
-            onClick={handleLogout}
+            onClick={() => { localStorage.removeItem('access_token'); localStorage.removeItem('user'); window.location.href = '/login'; }}
             className={cn(
-              'w-full mt-3 flex items-center gap-3 px-3 py-2 text-slate-600 rounded-lg hover:bg-slate-100 hover:text-red-600 transition-colors',
-              collapsed && 'justify-center px-2'
+              'w-full flex items-center gap-2 px-3 py-2.5 text-xs font-medium rounded-lg transition-colors',
+              'text-danger hover:bg-danger/10 hover:text-danger border border-transparent',
             )}
           >
-            <LogOut className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
-            {!collapsed && <span>Logout</span>}
+            <LogOut className="w-4 h-4" /> Sign out
           </button>
         </div>
-      </aside>
-    </>
+      </div>
+    </aside>
   );
 }

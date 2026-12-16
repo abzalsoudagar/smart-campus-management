@@ -1,35 +1,39 @@
-import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
-import { Sidebar } from './Sidebar';
-import { Header } from './Header';
-import { cn } from '../utils/helpers';
+import { cn } from '@/utils'
+import * as React from 'react';
+import { Outlet, useLocation } from 'react-router-dom'
+import { Sidebar } from './Sidebar'
+import { Header } from './Header'
+import { useAuth } from '@/contexts/AuthContext'
 
-export function MainLayout() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+interface MainLayoutProps {
+  children?: React.ReactNode;
+}
+
+export function MainLayout({ children }: MainLayoutProps) {
+  const { user } = useAuth();
+  const location = useLocation();
+  const [isCollapsed, setIsCollapsed] = React.useState(false);
+  const role = user?.role || 'student';
+  const isAuthPage = location.pathname.startsWith('/login') || location.pathname.startsWith('/register');
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <Sidebar />
-      
-      <div className={cn(
-        'lg:ml-64 transition-all duration-300 min-h-screen',
-        // Sidebar collapsed state will be handled via context or props
-      )}>
-        <Header onMenuClick={() => setMobileMenuOpen(true)} />
-        
-        <main className="p-4 lg:p-6" id="main-content" tabIndex={-1}>
-          <Outlet />
-        </main>
-      </div>
-
-      {/* Mobile menu overlay */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
-          onClick={() => setMobileMenuOpen(false)}
-          aria-hidden="true"
-        />
+    <div className="min-h-screen bg-ink-bg text-ink-text">
+      {!isAuthPage && (
+        <>
+          <Sidebar
+            role={role}
+            isCollapsed={isCollapsed}
+            setIsCollapsed={setIsCollapsed}
+            userName={user?.full_name}
+            userRole={role}
+          />
+          <Header onMenuToggle={() => setIsCollapsed(!isCollapsed)} isCollapsed={isCollapsed} />
+          <div className={cn('flex-1 pt-14', isCollapsed ? 'pl-16' : 'pl-64')}>
+            <Outlet context={role} />
+          </div>
+        </>
       )}
+      {isAuthPage && <Outlet />}
     </div>
   );
 }

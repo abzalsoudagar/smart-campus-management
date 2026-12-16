@@ -5,6 +5,15 @@ import { Toaster } from 'react-hot-toast'
 import App from './App'
 import './index.css'
 
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').then(
+      (reg) => console.log('GM Smart Campus SW registered:', reg.scope),
+      (err) => console.log('GM Smart Campus SW registration failed:', err)
+    );
+  });
+}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <BrowserRouter>

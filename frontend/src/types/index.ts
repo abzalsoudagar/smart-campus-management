@@ -6,6 +6,8 @@ export interface User {
   full_name: string;
   role: UserRole;
   is_active: boolean;
+  avatar_url?: string | null;
+  phone?: string | null;
   created_at: string;
 }
 
@@ -119,7 +121,13 @@ export interface Attendance {
   faculty?: Faculty;
 }
 
-export type FeedbackCategory = 'academic' | 'faculty' | 'infrastructure' | 'hostel' | 'laboratory' | 'campus_facilities';
+export type FeedbackCategory =
+  | 'academic'
+  | 'faculty'
+  | 'infrastructure'
+  | 'hostel'
+  | 'laboratory'
+  | 'campus_facilities';
 export type SentimentType = 'positive' | 'neutral' | 'negative';
 
 export interface Feedback {
@@ -152,6 +160,9 @@ export interface Event {
   status: EventStatus;
   created_at: string;
   updated_at?: string;
+  category?: string;
+  organizer?: string;
+  registrations_count?: number;
 }
 
 export interface EventRegistration {
@@ -232,6 +243,36 @@ export interface AIUsageLog {
   created_at: string;
 }
 
+export interface Grievance {
+  id: number;
+  student_id: number;
+  title: string;
+  description: string;
+  category: string;
+  status: 'open' | 'in_progress' | 'resolved' | 'rejected';
+  priority: 'low' | 'medium' | 'high';
+  department_id?: number;
+  assigned_to?: number;
+  resolution_notes?: string;
+  created_at: string;
+  updated_at?: string;
+  student?: Student;
+  attachments?: string[];
+}
+
+export interface Announcement {
+  id: number;
+  title: string;
+  content: string;
+  priority: 'low' | 'medium' | 'high' | 'urgent';
+  target_roles: UserRole[];
+  target_departments?: number[];
+  created_by: number;
+  created_at: string;
+  expires_at?: string;
+  is_pinned: boolean;
+}
+
 // Dashboard & Analytics
 export interface DashboardStats {
   total_students: number;
@@ -275,6 +316,56 @@ export interface EventStats {
   registered_count: number;
   attended_count: number;
   max_participants?: number;
+}
+
+// Timetable
+export interface TimetableEntry {
+  id: number;
+  day: string;
+  subject: string;
+  subject_code: string;
+  faculty: string;
+  classroom: string;
+  start_time: string;
+  end_time: string;
+  semester: number;
+  section: string;
+}
+
+// Placement
+export interface Placement {
+  id: number;
+  company_name: string;
+  role: string;
+  package_lpa: number;
+  eligibility_cgpa: number;
+  branch_eligibility: string[];
+  apply_by: string;
+  status: 'open' | 'closed' | 'upcoming';
+  description?: string;
+  logo_url?: string;
+}
+
+// Lost & Found
+export interface LostFoundItem {
+  id: number;
+  title: string;
+  description: string;
+  location: string;
+  status: 'lost' | 'found' | 'returned';
+  reported_by: number;
+  reported_at: string;
+  claimed: boolean;
+}
+
+// Campus map location
+export interface CampusLocation {
+  id: number;
+  name: string;
+  category: 'department' | 'laboratory' | 'library' | 'hostel' | 'canteen' | 'admin' | 'other';
+  building: string;
+  floor?: string;
+  description?: string;
 }
 
 // API Response types
@@ -356,6 +447,7 @@ export interface EventForm {
   venue?: string;
   poster_url?: string;
   max_participants?: number;
+  category?: string;
 }
 
 export interface ResourceForm {
@@ -427,6 +519,7 @@ export interface NavItem {
   path: string;
   roles: UserRole[];
   children?: NavItem[];
+  badge?: string;
 }
 
 // Chart data
@@ -440,4 +533,21 @@ export interface ChartSeries {
   name: string;
   data: ChartDataPoint[];
   color?: string;
+}
+
+// AI chat
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  created_at: string;
+  aiGenerated?: boolean;
+}
+
+export interface Conversation {
+  id: string;
+  title: string;
+  messages: ChatMessage[];
+  created_at: string;
+  updated_at: string;
 }

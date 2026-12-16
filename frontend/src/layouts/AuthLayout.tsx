@@ -1,45 +1,48 @@
-import { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
-import { GraduationCap } from 'lucide-react';
-import { cn } from '../utils/helpers';
+import * as React from 'react';
+import { cn } from '@/utils'
+import { Lock, GraduationCap, Shield, ArrowLeft } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 interface AuthLayoutProps {
-  children: ReactNode;
-  title?: string;
-  subtitle?: string;
+  title: string;
+  subtitle: string;
+  children: React.ReactNode;
 }
 
-export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
+export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
+  const navigate = useNavigate();
   return (
-    <div className="min-h-screen bg-slate-50 flex">
-      {/* Left side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary-600 to-primary-800 p-12 flex-col justify-between">
-        <div>
-          <Link to="/" className="flex items-center gap-2" aria-label="Go to Dashboard">
-            <GraduationCap className="w-10 h-10 text-white" />
-            <span className="font-bold text-2xl text-white">GMU Campus</span>
-          </Link>
+    <div className="min-h-screen bg-ink-bg flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <div className="mb-8 flex items-center gap-2">
+          <div className="w-9 h-9 rounded-xl bg-brand-300/10 border border-brand-300/20 flex items-center justify-center text-brand-300 font-bold text-sm tracking-wider">
+            GM
+          </div>
+          <span className="text-xl font-bold text-ink-text tracking-tight">GM Smart Campus</span>
         </div>
-        
-        <div className="text-white">
-          <h1 className="text-4xl lg:text-5xl font-bold mb-4">{title || 'Smart Campus Management'}</h1>
-          <p className="text-lg lg:text-xl text-primary-100 max-w-md">
-            {subtitle || 'AI-powered campus management system for GM University, Davangere'}
-          </p>
-        </div>
-        
-        <div className="flex items-center gap-4 text-primary-200 text-sm">
-          <span>🏛️ GM University, Davangere</span>
-          <span>•</span>
-          <span>B.Tech ECE PBL Project</span>
-        </div>
-      </div>
 
-      {/* Right side - Form */}
-      <div className="flex-1 flex items-center justify-center p-6 lg:p-12">
-        <div className="w-full max-w-md">
-          {children}
+        <div className="bg-ink-card border border-ink-border rounded-2xl soft-shadow-lg p-8">
+          <div className="text-center mb-8">
+            <div className="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center mx-auto mb-3 text-brand-300">
+              <Lock className="w-6 h-6" />
+            </div>
+            <h2 className="text-xl font-bold text-ink-text">{title}</h2>
+            <p className="text-ink-textMuted text-sm mt-1">{subtitle}</p>
+          </div>
+          <div className="space-y-4">{children}</div>
+          <div className="mt-8 pt-6 border-t border-ink-border text-center">
+            <button
+              onClick={() => navigate('/login')}
+              className="text-sm text-brand-300 hover:underline font-medium"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 inline mr-1" /> Back to sign in
+            </button>
+          </div>
         </div>
+
+        <p className="text-center text-xs text-ink-textDim mt-6">
+          GM University, Davangere &mdash; AI-Powered University Management Ecosystem
+        </p>
       </div>
     </div>
   );
