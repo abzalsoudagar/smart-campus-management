@@ -37,7 +37,7 @@ export function ForgotPasswordPage() {
           <div className="w-10 h-10 rounded-xl bg-brand-300/10 border border-brand-300/20 flex items-center justify-center text-brand-300 font-bold text-xs tracking-wider">
             GM
           </div>
-          <span className="text-2xl font-bold text-ink-text tracking-tight">GM Smart Campus</span>
+          <span className="text-2xl font-bold text-ink-text tracking-tight">Smart Campus Management</span>
         </div>
 
         <div className="bg-ink-card border border-ink-border rounded-2xl soft-shadow-lg p-8">

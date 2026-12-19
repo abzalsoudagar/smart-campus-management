@@ -33,6 +33,7 @@ import { FacultyFeedback } from './pages/faculty/FacultyFeedback'
 import { FacultyAnnouncements } from './pages/faculty/FacultyAnnouncements'
 import { FacultyProfile } from './pages/faculty/FacultyProfile'
 import { FacultySettings } from './pages/faculty/FacultySettings'
+import { FacultyAIAssistant } from './pages/faculty/FacultyAIAssistant'
 import { AdminDashboard } from './pages/admin/AdminDashboard'
 import { AdminStudents } from './pages/admin/AdminStudents'
 import { AdminFaculty } from './pages/admin/AdminFaculty'
@@ -118,6 +119,7 @@ const FACULTY_ROUTES = [
   { path: '/faculty/events', element: <FacultyEvents /> },
   { path: '/faculty/feedback', element: <FacultyFeedback /> },
   { path: '/faculty/announcements', element: <FacultyAnnouncements /> },
+  { path: '/faculty/ai-assistant', element: <FacultyAIAssistant /> },
   { path: '/faculty/profile', element: <FacultyProfile /> },
   { path: '/faculty/settings', element: <FacultySettings /> },
 ];
@@ -181,7 +183,7 @@ function AppRoutes() {
         path="/login"
         element={
           <PublicRoute>
-            <AuthLayout title="Welcome Back" subtitle="Sign in to your GM Smart Campus account">
+            <AuthLayout title="Welcome Back" subtitle="Sign in to your Smart Campus Management account">
               <LoginPage />
             </AuthLayout>
           </PublicRoute>
@@ -191,7 +193,7 @@ function AppRoutes() {
         path="/register"
         element={
           <PublicRoute>
-            <AuthLayout title="Create Account" subtitle="Join the GM Smart Campus platform">
+            <AuthLayout title="Create Account" subtitle="Join the Smart Campus Management platform">
               <RegisterPage />
             </AuthLayout>
           </PublicRoute>
@@ -201,7 +203,7 @@ function AppRoutes() {
         path="/forgot-password"
         element={
           <PublicRoute>
-            <AuthLayout title="Forgot Password" subtitle="Reset your GM Smart Campus password">
+            <AuthLayout title="Forgot Password" subtitle="Reset your Smart Campus Management password">
               <ForgotPasswordPage />
             </AuthLayout>
           </PublicRoute>

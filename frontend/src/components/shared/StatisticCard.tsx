@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { cn } from '@/utils'
-import { ArrowUpRight, ArrowDownRight, Activity } from 'lucide-react'
+import { cn } from '@/utils';
+import { Activity } from 'lucide-react';
 
 interface StatisticCardProps {
   title: string;
@@ -21,7 +21,7 @@ export function StatisticCard({
 }: StatisticCardProps) {
   return (
     <div className={cn('stat-card', className)}>
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
         <div className="flex flex-col">
           <p className="stat-label text-ink-textMuted">{title}</p>
           <p className="text-2xl font-bold text-ink-text mt-1">{value}</p>

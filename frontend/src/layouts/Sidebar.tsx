@@ -112,7 +112,7 @@ export function Sidebar({ role, isCollapsed, setIsCollapsed, userName, userRole 
             <div className="w-7 h-7 rounded-lg bg-brand-300/10 border border-brand-300/20 flex items-center justify-center text-brand-300 font-bold text-xs tracking-wider">
               GM
             </div>
-            <span className="font-bold text-ink-text text-sm tracking-tight">GM Smart Campus</span>
+            <span className="font-bold text-ink-text text-sm tracking-tight">Smart Campus Management</span>
           </div>
         )}
         <button

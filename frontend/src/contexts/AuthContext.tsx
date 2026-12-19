@@ -12,7 +12,7 @@ interface AuthContextType {
   hasRole: (roles: UserRole[]) => boolean;
   hasAnyRole: (roles: UserRole[]) => boolean;
   refreshUser: () => Promise<void>;
-  switchRole: (role: UserRole) => void; // dev helper for role switching
+  switchRole: (role: UserRole) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -90,7 +90,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  // Development helper: simulate role switching for testing
   const switchRole = useCallback((role: UserRole) => {
     if (!user) return;
     const switched: User = { ...user, role };

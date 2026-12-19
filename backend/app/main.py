@@ -1,4 +1,4 @@
-"""GM Smart Campus - AI-Powered University Management Ecosystem
+"""Smart Campus Management - AI-Powered University Management Ecosystem
 FastAPI Backend Entry Point"""
 
 from fastapi import FastAPI, Request, status
@@ -25,7 +25,7 @@ logger = logging.getLogger("gm_smart_campus")
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="GM Smart Campus API",
+    title="Smart Campus Management API",
     description="AI-Powered University Management Ecosystem - GM University, Davangere",
     version="1.0.0",
     docs_url="/docs",
@@ -123,7 +123,7 @@ async def general_exception_handler(request: Request, exc: Exception):
 async def health_check():
     return {
         "success": True,
-        "message": "GM Smart Campus API is running",
+        "message": "Smart Campus Management API is running",
         "data": {"status": "healthy", "service": "gm-smart-campus-backend"},
     }
 
@@ -136,7 +136,7 @@ app.include_router(api_router, prefix="/api/v1")
 async def root():
     return {
         "success": True,
-        "message": "Welcome to GM Smart Campus API",
+        "message": "Welcome to Smart Campus Management API",
         "data": {
             "version": "1.0.0",
             "docs": "/docs",

@@ -1,8 +1,8 @@
-import { cn } from '@/utils'
 import * as React from 'react';
-import { Sun, Moon } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { useTheme } from '@/contexts/ThemeContext'
+import { Sun, Moon } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { useTheme } from '@/contexts/ThemeContext';
+import { cn } from '@/utils';
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();

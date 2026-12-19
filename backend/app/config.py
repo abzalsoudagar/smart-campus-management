@@ -7,7 +7,7 @@ import secrets
 
 class Settings(BaseSettings):
     # Application
-    APP_NAME: str = "GM Smart Campus"
+    APP_NAME: str = "Smart Campus Management"
     APP_ENV: str = "development"
     DEBUG: bool = True
     SECRET_KEY: str = secrets.token_urlsafe(32)

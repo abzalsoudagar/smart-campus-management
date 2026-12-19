@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: gm-smart-campus-backend
+    env: python
+    region: oregon
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: API_BASE_URL
+        value: "/api/v1"
+      - key: PYTHONPATH
+        value: "."
+    autoDeploy: true
+
+databases:
+  - name: gm-smart-campus-db
+    databaseName: gm_smart_campus
+    user: gm_smart_campus_user
+    region: oregon
+    plan: free

@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // GM Smart Campus brand palette
+        // Smart Campus Management brand palette
         brand: {
           50: '#fbf9f5',
           100: '#f5efe6',

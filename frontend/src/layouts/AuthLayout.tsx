@@ -18,7 +18,7 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
           <div className="w-9 h-9 rounded-xl bg-brand-300/10 border border-brand-300/20 flex items-center justify-center text-brand-300 font-bold text-sm tracking-wider">
             GM
           </div>
-          <span className="text-xl font-bold text-ink-text tracking-tight">GM Smart Campus</span>
+          <span className="text-xl font-bold text-ink-text tracking-tight">Smart Campus Management</span>
         </div>
 
         <div className="bg-ink-card border border-ink-border rounded-2xl soft-shadow-lg p-8">

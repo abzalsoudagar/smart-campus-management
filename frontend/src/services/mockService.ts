@@ -447,7 +447,7 @@ export const mockService = {
     chatHistory.push(userMsg);
     const replies = [
       'That is a great question about GM University. Our campus in Davangere offers modern facilities across all departments.',
-      'I can help with that. GM Smart Campus provides access to library resources, laboratories, and student support services.',
+      'I can help with that. Smart Campus Management provides access to library resources, laboratories, and student support services.',
       'Based on university guidelines, please visit the admin office or check the student portal for official procedures.',
       'Here is the information you requested regarding campus events and services at GM University, Davangere.',
     ];

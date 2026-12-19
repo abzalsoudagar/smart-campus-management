@@ -8,8 +8,8 @@ import './index.css'
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').then(
-      (reg) => console.log('GM Smart Campus SW registered:', reg.scope),
-      (err) => console.log('GM Smart Campus SW registration failed:', err)
+      (reg) => console.log('Smart Campus Management SW registered:', reg.scope),
+      (err) => console.log('Smart Campus Management SW registration failed:', err)
     );
   });
 }

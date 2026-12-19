@@ -1,4 +1,4 @@
-// GM Smart Campus - Service Worker (PWA)
+// Smart Campus Management - Service Worker (PWA)
 // Provides offline fallback and caches core assets for installability.
 // Backend API calls are NOT promised to work offline.
 const CACHE_NAME = 'gm-smart-campus-v1';

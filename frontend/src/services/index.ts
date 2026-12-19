@@ -4,12 +4,5 @@
 // Backend URL: http://localhost:8000/api/v1 (configured in vite.config.ts proxy)
 
 export { mockAuth, mockService } from './mockService';
-export { apiService } from './realApiService';
-export { authApi, usersApi, subjectsApi, marksApi, attendanceApi, eventsApi,
-  resourcesApi, feedbackApi, grievancesApi, academicAssistanceApi, aiChatApi,
-  careerApi, timetableApi, placementsApi, lostFoundApi, campusMapApi,
-  notificationsApi, aiManagementApi, reportsApi } from './realApiService';
-export { api } from './api';
-
-// Default export - use real API service for backend connection
-export { apiService as default };
+export * from './realApiService';
+export { default as api } from './api';

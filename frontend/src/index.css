@@ -176,4 +176,75 @@
     background: rgba(29, 32, 37, 0.7);
     backdrop-filter: blur(8px);
   }
+  
+  /* Typography hierarchy */
+  .text-h1 {
+    @apply text-3xl font-bold text-ink-text tracking-tight;
+  }
+  .text-h2 {
+    @apply text-2xl font-bold text-ink-text tracking-tight;
+  }
+  .text-h3 {
+    @apply text-xl font-semibold text-ink-text;
+  }
+  .text-h4 {
+    @apply text-lg font-semibold text-ink-text;
+  }
+  .text-body {
+    @apply text-sm text-ink-text leading-relaxed;
+  }
+  .text-muted {
+    @apply text-xs text-ink-textMuted;
+  }
+  .text-caption {
+    @apply text-[10px] text-ink-textMuted;
+  }
+  
+  /* Empty states */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-16 text-center;
+  }
+  .empty-state-icon {
+    @apply w-16 h-16 rounded-xl bg-ink-surface border border-ink-border flex items-center justify-center mb-4 text-ink-textMuted;
+  }
+  .empty-state-title {
+    @apply text-lg font-bold text-ink-text mb-2;
+  }
+  .empty-state-description {
+    @apply text-sm text-ink-textMuted max-w-xs mx-auto mb-6;
+  }
+  
+  /* Accessibility */
+  .sr-only {
+    @apply sr-only;
+  }
+  .focus-visible-ring {
+    @apply focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-bg;
+  }
+  
+  /* Mobile bottom nav */
+  .bottom-nav {
+    @apply fixed bottom-0 left-0 right-0 z-50 bg-ink-card border-t border-ink-border px-4 pb-6 pt-3;
+  }
+  .bottom-nav-item {
+    @apply flex flex-col items-center justify-center w-full text-xs text-ink-textMuted hover:text-brand-300 transition-colors;
+  }
+  .bottom-nav-item.active {
+    @apply text-brand-300;
+  }
+  
+  /* Confirmation dialog backdrop */
+  .backdrop-overlay {
+    @apply fixed inset-0 z-50 bg-black/60 backdrop-blur-sm;
+  }
+  
+  /* Skeleton animations */
+  @keyframes skeleton-pulse {
+    0% { background-color: #1d2025; }
+    50% { background-color: #2a2f38; }
+    100% { background-color: #1d2025; }
+  }
+  .skeleton {
+    @apply bg-ink-border rounded-lg animate-[skeleton-pulse_1.4s_ease-in-out_infinite];
+  }
 }
