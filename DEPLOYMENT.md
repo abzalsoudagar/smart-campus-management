@@ -1,1 +1,132 @@
-# GM SMART CAMPUS - Deployment Guide\n\nThis guide will walk you through deploying the GM Smart Campus application to Render for free hosting.\n\n## Overview\n\nThe application consists of two services:\n- **Backend**: FastAPI (Python) - hosted on Render Web Service\n- **Frontend**: React/Vite - hosted on Render Web Service (static build)\n- **Database**: PostgreSQL - hosted on Render Managed Database (free tier)\n\n## Prerequisites\n\n1. GitHub account\n2. Render account (https://render.com)\n3. Your code pushed to GitHub\n\n---\n\n## Step 1: Push Code to GitHub\n\nIf you haven't already pushed your code:\n\n```bash\ncd C:\\Users\\HP\\smart-campus-management\n\ngit add -A\ngit commit -m "GM Smart Campus - AI-Powered University Management Ecosystem"\ngit push origin main\n```\n\nIf you haven't set up a remote yet:\n```bash\ngit remote add origin https://github.com/YOUR_USERNAME/smart-campus-management.git\ngit push -u origin main\n```\n\n---\n\n## Step 2: Deploy Backend to Render\n\n### 2.1 Create Render Account\n1. Go to https://render.com\n2. Sign up with your GitHub account\n\n### 2.2 Create PostgreSQL Database\n1. In Render dashboard, click **"New +"** → **"Database"**\n2. Select **PostgreSQL**\n3. Configure:\n   - **Name**: `gm-smart-campus-db`\n   - **Database**: `gm_smart_campus`\n   - **User**: `gm_smart_campus_user`\n   - **Region**: Oregon (or closest to you)\n   - **Instance Type**: Free\n4. Click **Create Database**\n5. Wait for it to be ready (may take a few minutes)\n\n### 2.3 Create Backend Web Service\n1. Click **"New +"** → **"Web Service"**\n2. Connect your GitHub repository: `abzalsoudagar/smart-campus-management`\n3. Configure:\n   - **Name**: `gm-smart-campus-backend`\n   - **Root Directory**: `backend`\n   - **Runtime**: `Python`\n   - **Branch**: `main`\n   - **Build Command**: `pip install -r requirements.txt`\n   - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`\n   - **Instance Type**: Free\n4. Click **Advanced** and add Environment Variables:\n   - `SECRET_KEY`: Generate a random string (e.g., `openssl rand -hex 32`)\n   - `API_BASE_URL`: `/api/v1`\n   - `PYTHONPATH`: `.`\n5. Click **Create Web Service**\n\n### 2.4 Get Backend URL\nOnce deployed, note your backend URL: `https://gm-smart-campus-backend.onrender.com`\n\n---\n\n## Step 3: Deploy Frontend to Render\n\n### 3.1 Create Frontend Web Service\n1. Click **"New +"** → **"Web Service"**\n2. Connect your GitHub repository: `abzalsoudagar/smart-campus-management`\n3. Configure:\n   - **Name**: `gm-smart-campus-frontend`\n   - **Root Directory**: `frontend`\n   - **Runtime**: `Node`\n   - **Branch**: `main`\n   - **Build Command**: `npm install && npm run build`\n   - **Start Command**: `npx serve -s dist -l $PORT`\n   - **Instance Type**: Free\n4. Click **Advanced** and add Environment Variables:\n   - `NODE_VERSION`: `20`\n   - `VITE_API_BASE_URL`: `https://gm-smart-campus-backend.onrender.com/api/v1`\n5. Click **Create Web Service**\n\n---\n\n## Step 4: Verify Deployment\n\n1. Visit your frontend URL: `https://gm-smart-campus-frontend.onrender.com`\n2. Test login with:\n   - **Student**: `student01@gmu.edu` / `student123`\n   - **Faculty**: `dr.sharma@gmu.edu` / `faculty123`\n   - **Admin**: `admin@gmu.edu` / `admin123`\n\n---\n\n## Troubleshooting\n\n### Build Fails\n- Check Render build logs for errors\n- Ensure all dependencies are in `requirements.txt` (backend) and `package.json` (frontend)\n- Make sure Node version matches (use Node 20)\n\n### CORS Errors\n- The backend CORS is configured to allow all origins (`*`)\n- Ensure `VITE_API_BASE_URL` matches your backend URL exactly\n\n### Database Connection Issues\n- Ensure the backend service is linked to the database in Render dashboard\n- Check that `DATABASE_URL` environment variable is automatically set by Render\n\n### Frontend Shows Blank Page\n- Check browser console for errors\n- Ensure `VITE_API_BASE_URL` matches your actual backend URL\n- Hard refresh: `Ctrl + Shift + R`\n\n---\n\n## File Structure Summary\n\n```\nsmart-campus-management/\n├── backend/\n│   ├── Dockerfile\n│   ├── render.yaml\n│   ├── requirements.txt\n│   ├── .env\n│   ├── app/\n│   │   ├── main.py\n│   │   ├── config.py\n│   │   ├── contexts/\n│   │   ├── layouts/\n│   │   ├── pages/\n│   │   ├── services/\n│   │   ├── types/\n│   │   └── utils/\n│   └── init_db.py\n├── frontend/\n│   ├── Dockerfile\n│   ├── nginx.conf\n│   ├── render.yaml\n│   ├── vite.config.ts\n│   ├── package.json\n│   ├── .env\n│   ├── src/\n│   │   ├── App.tsx\n│   │   ├── contexts/\n│   │   ├── components/\n│   │   ├── pages/\n│   │   ├── services/\n│   │   ├── types/\n│   │   └── utils/\n│   └── public/\n│       └── manifest.json\n├── DEPLOYMENT.md\n└── README.md\n```\n\n---\n\n## Support\n\nIf you encounter issues:\n1. Check Render build logs in dashboard\n2. Check browser console for frontend errors\n3. Check backend logs in Render dashboard\n4. Verify environment variables are set correctly"}
+﻿# Smart Campus Management - Deployment Guide
+
+This guide walks you through deploying the Smart Campus Management application to Render for free hosting.
+
+## Overview
+
+The application consists of three components:
+- **Backend**: FastAPI (Python) - Render Web Service
+- **Frontend**: React/Vite - Render Web Service (static build)
+- **Database**: PostgreSQL - Render Managed Database (free tier)
+
+---
+
+## Prerequisites
+
+1. GitHub account
+2. Render account (https://render.com)
+3. Code pushed to GitHub (already done on `main`)
+
+---
+
+## Method A: Blueprint (render.yaml) - Recommended
+
+Render supports deploying everything from a single `render.yaml` blueprint.
+
+1. Go to https://render.com and sign in with GitHub
+2. Click **"New +"** -> **"Blueprint"**
+3. Connect the repository: `abzalsoudagar/smart-campus-management`
+4. Render reads the blueprint files:
+   - `backend/render.yaml` (backend web service + PostgreSQL database)
+   - `frontend/render.yaml` (frontend web service)
+5. Review the plan and click **Apply**
+6. Wait for the build to finish (10-15 minutes)
+
+> If Blueprint does not pick both services, use Method B instead.
+
+---
+
+## Method B: Manual setup (step by step)
+
+### Step 1: Create the PostgreSQL database
+
+1. In Render dashboard, click **"New +"** -> **"Database"**
+2. Select **PostgreSQL**
+3. Configure:
+   - **Name**: `smart-campus-management-db`
+   - **Database**: `smart_campus`
+   - **User**: `smart_campus_user`
+   - **Region**: Oregon (or closest to you)
+   - **Instance Type**: Free
+4. Click **Create Database**
+5. Wait for it to be ready (a few minutes)
+
+### Step 2: Deploy the backend
+
+1. Click **"New +"** -> **"Web Service"**
+2. Connect the repository: `abzalsoudagar/smart-campus-management`
+3. Configure:
+   - **Name**: `smart-campus-management-backend`
+   - **Root Directory**: `backend`
+   - **Runtime**: `Python`
+   - **Branch**: `main`
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `python init_db.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   - **Instance Type**: Free
+4. Under **Environment Variables** (Advanced), add:
+   - `SECRET_KEY`: generate a random string (e.g. `openssl rand -hex 32`)
+   - `APP_ENV`: `production`
+   - `API_BASE_URL`: `/api/v1`
+   - `PYTHONPATH`: `.`
+   - `DATABASE_URL`: copy the **Internal Database URL** from the database created in Step 1
+     (or paste the full `postgresql://...` connection string)
+5. Click **Create Web Service**
+6. Note the URL: `https://smart-campus-management-backend.onrender.com`
+
+### Step 3: Deploy the frontend
+
+1. Click **"New +"** -> **"Web Service"**
+2. Connect the same repository
+3. Configure:
+   - **Name**: `smart-campus-management-frontend`
+   - **Root Directory**: `frontend`
+   - **Runtime**: `Node`
+   - **Branch**: `main`
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npx serve -s dist -l $PORT`
+   - **Instance Type**: Free
+4. Under **Environment Variables** (Advanced), add:
+   - `NODE_VERSION`: `20`
+   - `VITE_API_BASE_URL`: `https://smart-campus-management-backend.onrender.com/api/v1`
+5. Click **Create Web Service**
+
+---
+
+## Step 4: Verify deployment
+
+1. Visit `https://smart-campus-management-frontend.onrender.com`
+2. Log in with the demo credentials:
+   - **Student**: `student01@gmu.edu` / `student123`
+   - **Faculty**: `dr.sharma@gmu.edu` / `faculty123`
+   - **Admin**: `admin@gmu.edu` / `admin123`
+3. (Backend health check): `https://smart-campus-management-backend.onrender.com/health`
+
+---
+
+## Troubleshooting
+
+### Build fails (backend)
+- Check the build logs in the Render dashboard
+- Ensure `requirements.txt` is complete and compatible with Python 3.11+
+
+### Build fails (frontend)
+- Check the build logs in the Render dashboard
+- Ensure `package.json` is complete
+- Clear the frontend build cache in Render (Settings -> Clear build cache) and redeploy
+
+### Frontend shows blank page
+- Open browser console (F12) for errors
+- Verify `VITE_API_BASE_URL` points to your actual backend URL
+- Hard refresh: Ctrl + Shift + R
+
+### CORS errors / API calls fail
+- The backend currently allows all origins (`*`) in `backend/app/main.py`
+- Verify the frontend env var matches the backend URL exactly (including `/api/v1`)
+
+### Database connection issues
+- Link the database to the backend service (Render dashboard -> backend -> Environment -> DATABASE_URL)
+- If using `render.yaml`, the `fromDatabase` block handles this automatically
+- Confirm `init_db.py` ran at startup: backend logs should show "Tables created successfully!"
+
+### Backend sleeps after inactivity
+- Render free tier sleeps after ~15 minutes of no traffic. The first request after sleep takes 30-60 seconds to wake up. This is expected, not a bug.

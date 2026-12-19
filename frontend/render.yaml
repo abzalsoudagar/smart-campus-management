@@ -1,1 +1,14 @@
-services:\n  - type: web\n    name: gm-smart-campus-frontend\n    env: node\n    region: oregon\n    branch: main\n    buildCommand: npm install && npm run build\n    startCommand: npx serve -s dist -l $PORT\n    envVars:\n      - key: NODE_VERSION\n        value: 20\n      - key: VITE_API_BASE_URL\n        value: https://gm-smart-campus-backend.onrender.com/api/v1\n    autoDeploy: true
+﻿services:
+  - type: web
+    name: smart-campus-management-frontend
+    env: node
+    region: oregon
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npx serve -s dist -l $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_BASE_URL
+        value: https://smart-campus-management-backend.onrender.com/api/v1
+    autoDeploy: true
