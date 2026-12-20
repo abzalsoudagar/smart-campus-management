@@ -1,0 +1,44 @@
+﻿# Smart Campus Management - Render Blueprint
+# Free tier: frontend = static site (no compute), backend = free web service
+# Database: Neon (neon.com) - free, permanent, no credit card required
+services:
+  - type: web
+    runtime: python
+    name: smart-campus-management-backend
+    plan: free
+    region: oregon
+    branch: main
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python init_db.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: API_BASE_URL
+        value: /api/v1
+      - key: PYTHONPATH
+        value: .
+      - key: DATABASE_URL
+        sync: false
+
+  - type: web
+    runtime: static
+    name: smart-campus-management-frontend
+    branch: main
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    autoDeployTrigger: commit
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_BASE_URL
+        value: https://smart-campus-management-backend.onrender.com/api/v1
