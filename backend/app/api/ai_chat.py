@@ -8,6 +8,8 @@ from app.database.models import AIMessage, AIConversation, User
 from app.services.ai_service import get_ai_service
 from datetime import datetime
 
+router = APIRouter()
+
 
 class ChatMessageRequest(BaseModel):
     message: str
