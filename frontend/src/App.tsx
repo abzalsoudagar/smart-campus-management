@@ -183,7 +183,7 @@ function AppRoutes() {
         path="/login"
         element={
           <PublicRoute>
-            <AuthLayout title="Welcome Back" subtitle="Sign in to your Smart Campus Management account">
+            <AuthLayout title="Welcome Back" subtitle="Sign in to your Smart Campus account">
               <LoginPage />
             </AuthLayout>
           </PublicRoute>
@@ -193,7 +193,7 @@ function AppRoutes() {
         path="/register"
         element={
           <PublicRoute>
-            <AuthLayout title="Create Account" subtitle="Join the Smart Campus Management platform">
+            <AuthLayout title="Create Account" subtitle="Join the Smart Campus platform">
               <RegisterPage />
             </AuthLayout>
           </PublicRoute>
@@ -203,7 +203,7 @@ function AppRoutes() {
         path="/forgot-password"
         element={
           <PublicRoute>
-            <AuthLayout title="Forgot Password" subtitle="Reset your Smart Campus Management password">
+            <AuthLayout title="Forgot Password" subtitle="Reset your Smart Campus password">
               <ForgotPasswordPage />
             </AuthLayout>
           </PublicRoute>

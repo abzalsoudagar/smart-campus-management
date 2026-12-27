@@ -1,0 +1,8 @@
+{
+    "envVars":  [
+                    {
+                        "key":  "DATABASE_URL",
+                        "value":  "postgresql://neondb_owner:npg_RkLmTj3hWHG1@ep-noisy-recipe-bf3e9nns.c-5.us-west-2.aws.neon.tech/neondb?channel_binding=require\u0026sslmode=require"
+                    }
+                ]
+}
