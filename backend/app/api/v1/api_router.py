@@ -15,6 +15,7 @@ from app.api.reports import router as reports_router
 from app.api.responsible_ai import router as responsible_ai_router
 from app.api.subjects import router as subjects_router
 from app.api.feedback import router as feedback_router
+from app.api.ai_chat import router as ai_chat_router
 
 api_router = APIRouter()
 
@@ -36,6 +37,7 @@ api_router.include_router(career_router, prefix="/career", tags=["Career Guidanc
 
 # AI Services
 api_router.include_router(academic_assistance_router, prefix="/academic-assistance", tags=["AI Academic Assistance"])
+api_router.include_router(ai_chat_router, prefix="/ai", tags=["AI Chat"])
 api_router.include_router(ai_content_router, prefix="/ai-content", tags=["AI Content Generation"])
 api_router.include_router(responsible_ai_router, prefix="/responsible-ai", tags=["Responsible AI"])
 
