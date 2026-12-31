@@ -60,7 +60,32 @@ class AIService:
             return self._get_fallback_response(prompt)
     
     def _get_fallback_response(self, prompt: str) -> str:
-        return "AI service is currently unavailable. Please try again later or contact support."
+        prompt_lower = prompt.lower()
+        if any(w in prompt_lower for w in ["attendance"]):
+            return "To mark attendance, go to Faculty Dashboard → Mark Attendance, select your subject and date, then mark each student as Present/Absent. You can also bulk upload attendance via CSV."
+        if any(w in prompt_lower for w in ["marks", "grade", "grade"]):
+            return "To enter marks, go to Faculty Dashboard → Enter Marks, select subject and exam type, then input marks for each student. Students can view their marks in the Student portal."
+        if any(w in prompt_lower for w in ["assignment", "create assignment"]):
+            return "To create an assignment, go to Faculty Dashboard → Create Assignment, fill in title, description, due date, and select the subject. Students will see it in their portal."
+        if any(w in prompt_lower for w in ["study material", "upload", "resource"]):
+            return "To upload study materials, go to Faculty Dashboard → Upload Study Material, select file type, upload the file, and share with your class."
+        if any(w in prompt_lower for w in ["timetable", "schedule", "class"]):
+            return "View your timetable in Faculty Dashboard → Timetable. It shows your classes, rooms, and time slots for the current semester."
+        if any(w in prompt_lower for w in ["event", "events", "campus event"]):
+            return "Campus events are listed in Faculty Dashboard → Events. You can register for events or create new ones as faculty."
+        if any(w in prompt_lower for w in ["student", "students", "profile"]):
+            return "View student profiles and performance in Faculty Dashboard → Students. You can see attendance, marks, and overall performance for each student."
+        if any(w in prompt_lower for w in ["leave", "apply leave", "absence"]):
+            return "To apply for leave, use the Faculty Dashboard → Profile → Leave Application. Submit your leave request and it will be routed to the HOD for approval."
+        if any(w in prompt_lower for w in ["feedback", "student feedback"]):
+            return "View and analyze student feedback in Faculty Dashboard → Feedback. You can see sentiment analysis and common themes from student responses."
+        if any(w in prompt_lower for w in ["career", "guidance", "placement"]):
+            return "Career guidance is available in Faculty Dashboard → Career. Students can create profiles and get AI-powered career recommendations."
+        if any(w in prompt_lower for w in ["hello", "hi", "hey", "good morning", "good afternoon"]):
+            return "Hello! I'm your Smart Campus AI assistant. I can help you with attendance, marks, assignments, study materials, timetable, events, and more. What would you like to know?"
+        if any(w in prompt_lower for w in ["help", "what can you do"]):
+            return "I'm your Smart Campus AI assistant! I can help you with:\n• Marking and viewing attendance\n• Entering and checking marks\n• Creating assignments\n• Uploading study materials\n• Viewing timetable and events\n• Managing student profiles\n• Applying for leave\n• Analyzing feedback\n\nJust ask me anything about campus management!"
+        return "I'm your Smart Campus AI assistant. I can help with attendance, marks, assignments, study materials, timetable, events, and campus services. Please ask me something specific!"
     
     # Academic Assistance
     def generate_academic_content(
